@@ -1,23 +1,23 @@
 common_tags = {
-  environment = "prod"
+  environment = "prod01"
   managed_by  = "terraform"
   project     = "nextops"
 }
 
 resource_groups = {
   app = {
-    name     = "rg-nextops-prod-01"
+    name     = "rg-nextops-prod01-01"
     location = "Central India"
   }
   net = {
-    name     = "rg-nextops-net-prod-01"
+    name     = "rg-nextops-net-prod01-01"
     location = "Central India"
   }
 }
 
 vnets = {
   core = {
-    name          = "vnet-nextops-prod-01"
+    name          = "vnet-nextops-prod01-01"
     rg_key        = "net"
     address_space = ["10.2.0.0/16"]
   }
@@ -25,13 +25,13 @@ vnets = {
 
 subnets = {
   web = {
-    name             = "snet-web-prod-01"
+    name             = "snet-web-prod01-01"
     rg_key           = "net"
     vnet_key         = "core"
     address_prefixes = ["10.2.1.0/24"]
   }
   app = {
-    name             = "snet-app-prod-01"
+    name             = "snet-app-prod01-01"
     rg_key           = "net"
     vnet_key         = "core"
     address_prefixes = ["10.2.2.0/24"]
@@ -40,7 +40,7 @@ subnets = {
 
 linux_vms = {
   web01 = {
-    name                         = "vm-web-prod-01"
+    name                         = "vm-web-prod01-01"
     rg_key                       = "app"
     subnet_key                   = "web"
     size                         = "Standard_D2s_v3"
