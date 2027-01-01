@@ -6,18 +6,18 @@ common_tags = {
 
 resource_groups = {
   app = {
-    name     = "rg-nextops-dev-01"
+    name     = "rg-nextops-dev01"
     location = "Central India"
   }
   net = {
-    name     = "rg-nextops-net-dev-01"
+    name     = "rg-nextops-net-dev01"
     location = "Central India"
   }
 }
 
 vnets = {
   core = {
-    name          = "vnet-nextops-dev-01"
+    name          = "vnet-nextops-dev01"
     rg_key        = "net"
     address_space = ["10.0.0.0/16"]
   }
@@ -25,13 +25,13 @@ vnets = {
 
 subnets = {
   web = {
-    name             = "snet-web-dev-01"
+    name             = "snet-web-dev01"
     rg_key           = "net"
     vnet_key         = "core"
     address_prefixes = ["10.0.1.0/24"]
   }
   app = {
-    name             = "snet-app-dev-01"
+    name             = "snet-app-dev01"
     rg_key           = "net"
     vnet_key         = "core"
     address_prefixes = ["10.0.2.0/24"]
@@ -40,7 +40,7 @@ subnets = {
 
 linux_vms = {
   web01 = {
-    name           = "vm-web-dev-01"
+    name           = "vm-web-dev01"
     rg_key         = "app"
     subnet_key     = "web"
     size           = "Standard_B1s"
